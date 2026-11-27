@@ -1,0 +1,555 @@
+{
+  "_note": "Hypotheses from the client video (labels visible on screen). NONE is verified. A live run refuses every control below until it is confirmed on a TEST account with scripts/capture_test_editor_ui.py and an evidence file is recorded. Never mark an entry verified without that evidence.",
+  "template_facts_verified": false,
+  "controls": {
+    "editor.share_button": {
+      "by": "role",
+      "role": "button",
+      "name": "Share",
+      "live_candidates": [
+        "sp-button[data-testid='editor-share-button']",
+        "button[data-testid='share-button']",
+        "button[data-testid='editor-header-share-button']",
+        "sp-button#share-button",
+        "sp-button:has-text('Share')"
+      ],
+      "source": "EMPIRICAL LIVE TAG (pilot_evidence/student_2_1000000099_ui.json): sp-button[data-testid='editor-share-button'] at {x:836,y:10,w:40,h:40} (icon-only, next to 'Assign')",
+      "verified": false,
+      "evidence": null
+    },
+    "editor.add_content": {
+      "by": "role",
+      "role": "button",
+      "name": "Add content",
+      "live_candidates": [
+        "x-toolbar-button[data-testid='add-button']",
+        "[aria-label*='Add content' i]",
+        "sp-sidenav-item[aria-label*='Add content' i]"
+      ],
+      "source": "EMPIRICAL LIVE TAG (pilot_evidence/student_2_1000000099_ui.json): x-toolbar-button[data-testid='add-button'] text='Add content' at {x:8,y:158,w:56,h:65}",
+      "verified": false,
+      "evidence": null
+    },
+    "editor.doc_title": {
+      "by": "role",
+      "role": "textbox",
+      "name": "Document title",
+      "live_candidates": [
+        "strong[data-testid='editor-document-title']",
+        "[data-testid='document-title']",
+        "input[data-testid='document-title-input']",
+        "[aria-label*='Document name' i]"
+      ],
+      "source": "EMPIRICAL LIVE TAG (pilot_evidence/student_2_title_and_canvas_dom.json): <strong data-testid='editor-document-title'>Untitled...</strong> at {x:202,y:21,w:57,h:18} inside <h2>",
+      "verified": false,
+      "evidence": null
+    },
+    "account.menu_button": {
+      "by": "role",
+      "role": "button",
+      "name": "Account",
+      "live_candidates": [
+        "div[aria-label$=' Account']",
+        "[data-testid='profile-button']",
+        "[data-testid='user-profile']",
+        "[data-testid='avatar-button']",
+        "[data-testid='user-avatar']",
+        "[data-testid='account-menu-button']",
+        "button[aria-label*='Account' i]"
+      ],
+      "source": "EMPIRICAL LIVE TAG (pilot_evidence/student_2_1000000099_ui.json): div[aria-label='<email> Account'] at {x:990,y:17,w:24,h:24}",
+      "verified": false,
+      "evidence": null
+    },
+    "account.menu": {
+      "by": "role",
+      "role": "menu",
+      "live_candidates": [
+        "div[data-testid='mini-app-account-menu']",
+        "pandora-react-mini-app-account-menu",
+        "[data-testid='profile-menu']",
+        "[data-testid='account-menu']",
+        "[role='menu']"
+      ],
+      "source": "EMPIRICAL LIVE TAG (pilot_evidence/student_2_title_and_canvas_dom.json): div[data-testid='mini-app-account-menu'] contains email and '250/250 credits left'",
+      "verified": false,
+      "evidence": null
+    },
+    "layers.panel": {
+      "by": "role",
+      "role": "list",
+      "name": "Layers",
+      "live_candidates": [
+        "x-layer-stack-panel",
+        "hz-sortable-list[data-testid='hz-sortable-list']",
+        "[data-testid*='layers' i]",
+        "x-layers-panel",
+        "[aria-label*='Layers' i]"
+      ],
+      "source": "EMPIRICAL LIVE TAG (pilot_evidence/student_2_title_and_canvas_dom.json): <x-layer-stack-panel> -> <hz-sortable-list data-testid='hz-sortable-list' role='grid'> containing <x-layer-card>",
+      "verified": false,
+      "evidence": null
+    },
+    "layers.items": {
+      "by": "role",
+      "role": "listitem",
+      "scope": "layers.panel",
+      "live_candidates": [
+        "x-layer-card",
+        "[data-testid='x-layer-card']"
+      ],
+      "source": "EMPIRICAL LIVE TAG (data/cards_mapped.json): <x-layer-card data-testid='x-layer-card'> with generic positional aria-labels ('Image layer, 4 of 10', etc.)",
+      "verified": false,
+      "evidence": null
+    },
+    "layers.item": {
+      "by": "role",
+      "role": "listitem",
+      "name": "{name}",
+      "scope": "layers.panel",
+      "live_candidates": [
+        "x-layer-card[aria-label='{name}']",
+        "[data-testid='x-layer-card'][aria-label='{name}']"
+      ],
+      "source": "EMPIRICAL MISMATCH: live cards lack semantic names like 'Photo'/'Heading'; use positional/kind + inspector disambiguation",
+      "verified": false,
+      "evidence": null
+    },
+    "layers.thumb": {
+      "by": "css",
+      "value": "img",
+      "source": "thumbnail image inside a layer item; changes when the photo is regenerated",
+      "verified": false,
+      "evidence": null
+    },
+    "props.panel": {
+      "by": "role",
+      "role": "complementary",
+      "name": "Properties",
+      "live_candidates": [
+        "x-properties-inspector",
+        "x-properties-inspector[testid='x-asset-panel-']"
+      ],
+      "source": "EMPIRICAL LIVE TAG (data/image_generation_diagnostic.json): <x-properties-inspector testid='x-asset-panel-'>",
+      "verified": false,
+      "evidence": null
+    },
+    "props.heading": {
+      "by": "role",
+      "role": "heading",
+      "scope": "props.panel",
+      "live_candidates": [
+        "x-properties-inspector h1, x-properties-inspector h2, x-properties-inspector [role='heading']"
+      ],
+      "source": "video panel titles Image/Text/Icon/Edit page; confirmed visual headings in data/card1_inspector_top.png, card3_inspector_top.png",
+      "verified": false,
+      "evidence": null
+    },
+    "image.regenerate": {
+      "by": "role",
+      "role": "button",
+      "name": "Regenerate image",
+      "scope": "props.panel",
+      "live_candidates": [
+        "x-properties-inspector sp-action-button[aria-label='Regenerate image']",
+        "x-text-to-image-tile sp-action-button[aria-label='Regenerate image']",
+        "sp-action-button[aria-label='Regenerate image']"
+      ],
+      "source": "EMPIRICAL LIVE TAG (scripts/diagnose_image_generation.py, data/card3_inspector_bot.png): sp-action-button inside x-text-to-image-tile",
+      "verified": false,
+      "evidence": null
+    },
+    "image.prompt": {
+      "by": "label",
+      "text": "Describe what you'd like to see",
+      "scope": "props.panel",
+      "live_candidates": [
+        "[data-testid='neural-image-prompt'] textarea",
+        "[data-testid='neural-image-prompt']",
+        "neural-image-panel textarea",
+        "x-panel[testid='neural-image-panel'] textarea"
+      ],
+      "source": "EMPIRICAL LIVE TAG (data/image_generation_diagnostic.json): <neural-image-prompt data-testid='neural-image-prompt'> inside x-panel[testid='neural-image-panel']",
+      "verified": false,
+      "evidence": null
+    },
+    "image.generate": {
+      "by": "role",
+      "role": "button",
+      "name": "Generate",
+      "scope": "props.panel",
+      "live_candidates": [
+        "sp-button[data-testid='neural-image-generate-button']#generateButton",
+        "sp-button[data-testid='neural-image-generate-button']",
+        "#generateButton"
+      ],
+      "source": "EMPIRICAL LIVE TAG (data/image_generation_diagnostic.json): <sp-button data-testid='neural-image-generate-button' id='generateButton'>",
+      "verified": false,
+      "evidence": null
+    },
+    "text.add_menu_item": {
+      "by": "role",
+      "role": "menuitem",
+      "name": "Text",
+      "source": "NOT SHOWN in video (operator pasted); how to add a text box must be captured live",
+      "verified": false,
+      "evidence": null
+    },
+    "text.content": {
+      "by": "role",
+      "role": "textbox",
+      "name": "Text content",
+      "scope": "props.panel",
+      "source": "NOT SHOWN; text editing surface UNKNOWN",
+      "verified": false,
+      "evidence": null
+    },
+    "font.combobox": {
+      "by": "role",
+      "role": "combobox",
+      "name": "Font",
+      "scope": "props.panel",
+      "live_candidates": [
+        "[aria-label='Font family']",
+        "[data-testid='font-family-select']",
+        "sp-picker[aria-label*='Font' i]"
+      ],
+      "source": "EMPIRICAL MISMATCH (data/diag_text_layers.json, data/card1_inspector_bot.png): live aria-label is 'Font family' (appears multiple times across Spectrum picker sub-elements)",
+      "verified": false,
+      "evidence": null
+    },
+    "font.option": {
+      "by": "role",
+      "role": "option",
+      "name": "{font}",
+      "source": "font list entry; Fredoka NOT SHOWN in video",
+      "verified": false,
+      "evidence": null
+    },
+    "page.bg_color_button": {
+      "by": "role",
+      "role": "button",
+      "name": "Background color",
+      "scope": "props.panel",
+      "live_candidates": [
+        "[aria-label*='Background color' i]",
+        "[data-testid*='background-color' i]",
+        "x-properties-inspector button:has-text('Color')"
+      ],
+      "source": "video 2:18 Edit page > Background > Color swatch; visually confirmed in data/harness_02_left_panel.png",
+      "verified": false,
+      "evidence": null
+    },
+    "page.bg_popover": {
+      "by": "role",
+      "role": "dialog",
+      "name": "Background color",
+      "live_candidates": [
+        "[role='dialog'][aria-label*='Background color' i]",
+        "sp-popover:has-text('Background color')"
+      ],
+      "source": "video 2:19 popover 'Background color'; visually confirmed tabs Swatches/Custom in data/test_color_picker_opened.png",
+      "verified": false,
+      "evidence": null
+    },
+    "page.bg_custom_tab": {
+      "by": "role",
+      "role": "tab",
+      "name": "Custom",
+      "scope": "page.bg_popover",
+      "source": "video 2:19 tabs Swatches / Custom; Custom NOT OPENED in video",
+      "verified": false,
+      "evidence": null
+    },
+    "page.bg_hex": {
+      "by": "role",
+      "role": "textbox",
+      "name": "Hex",
+      "scope": "page.bg_popover",
+      "source": "NOT SHOWN; hex field UNKNOWN",
+      "verified": false,
+      "evidence": null
+    },
+    "position.x": {
+      "by": "role",
+      "role": "spinbutton",
+      "name": "X",
+      "scope": "props.panel",
+      "source": "video 1:32 'Position' entry in Image panel; fields NOT SHOWN",
+      "verified": false,
+      "evidence": null
+    },
+    "position.y": {
+      "by": "role",
+      "role": "spinbutton",
+      "name": "Y",
+      "scope": "props.panel",
+      "source": "as above",
+      "verified": false,
+      "evidence": null
+    },
+    "position.w": {
+      "by": "role",
+      "role": "spinbutton",
+      "name": "Width",
+      "scope": "props.panel",
+      "source": "as above",
+      "verified": false,
+      "evidence": null
+    },
+    "position.h": {
+      "by": "role",
+      "role": "spinbutton",
+      "name": "Height",
+      "scope": "props.panel",
+      "source": "as above",
+      "verified": false,
+      "evidence": null
+    },
+    "elements.menu_item": {
+      "by": "role",
+      "role": "menuitem",
+      "name": "Elements",
+      "source": "video 2:35 Add content menu > Elements",
+      "verified": false,
+      "evidence": null
+    },
+    "elements.panel": {
+      "by": "role",
+      "role": "region",
+      "name": "Elements",
+      "source": "video 2:36 Elements panel",
+      "verified": false,
+      "evidence": null
+    },
+    "elements.search": {
+      "by": "placeholder",
+      "text": "Search all",
+      "scope": "elements.panel",
+      "source": "video 2:36 search box 'Search all' INSIDE the Elements panel",
+      "verified": false,
+      "evidence": null
+    },
+    "elements.design_assets": {
+      "by": "role",
+      "role": "group",
+      "name": "Design assets",
+      "scope": "elements.panel",
+      "source": "video 2:40 'Design assets' row",
+      "verified": false,
+      "evidence": null
+    },
+    "elements.tile": {
+      "by": "role",
+      "role": "button",
+      "scope": "elements.design_assets",
+      "live_candidates": [
+        "hz-asset-card",
+        "[data-testid*='asset-card']",
+        "sp-card"
+      ],
+      "source": "video 2:40 asset tiles; Spectrum Web Component cards use hz-asset-card / sp-card",
+      "verified": false,
+      "evidence": null
+    },
+    "share.dialog": {
+      "by": "role",
+      "role": "dialog",
+      "name": "Share",
+      "live_candidates": [
+        "[data-testid='share-modal']",
+        "[data-testid='share-menu']"
+      ],
+      "source": "video 3:18 popover with Share / Publish / Embed",
+      "verified": false,
+      "evidence": null
+    },
+    "share.publish_tab": {
+      "by": "role",
+      "role": "tab",
+      "name": "Publish",
+      "scope": "share.dialog",
+      "live_candidates": [
+        "[data-testid='publish-tab']",
+        "[role='tab']:has-text('Publish')"
+      ],
+      "source": "video 3:19",
+      "verified": false,
+      "evidence": null
+    },
+    "share.create_link": {
+      "by": "role",
+      "role": "button",
+      "name": "Create link",
+      "scope": "share.dialog",
+      "live_candidates": [
+        "[data-testid='create-link-button']",
+        "sp-button:has-text('Create link')"
+      ],
+      "source": "video 3:20",
+      "verified": false,
+      "evidence": null
+    },
+    "share.link_field": {
+      "by": "role",
+      "role": "textbox",
+      "name": "Published link",
+      "scope": "share.dialog",
+      "live_candidates": [
+        "[role='dialog'] input[data-testid='share-link-input']",
+        "[data-testid='copy-link-button']"
+      ],
+      "source": "video 3:29 link field next to 'Copy link'; accessible name UNKNOWN",
+      "verified": false,
+      "evidence": null
+    },
+    "published.title": {
+      "by": "text",
+      "text": "{title}",
+      "source": "anonymous published viewer must show this document's title; viewer layout NOT SHOWN",
+      "verified": false,
+      "evidence": null
+    },
+    "form.email": {
+      "by": "label",
+      "text": "Email ID (Adobe)",
+      "source": "video 3:33 form page 1",
+      "verified": false,
+      "evidence": null
+    },
+    "form.link": {
+      "by": "label",
+      "text": "Activity Link",
+      "source": "video 3:33 form page 1",
+      "verified": false,
+      "evidence": null
+    },
+    "form.group_radiogroup": {
+      "by": "role",
+      "role": "radiogroup",
+      "name": "SPOC Group",
+      "source": "video 3:41 radio list Group 1..n",
+      "verified": false,
+      "evidence": null
+    },
+    "form.group_option": {
+      "by": "role",
+      "role": "radio",
+      "name": "{group}",
+      "scope": "form.group_radiogroup",
+      "source": "video 3:41",
+      "verified": false,
+      "evidence": null
+    },
+    "form.next": {
+      "by": "role",
+      "role": "button",
+      "name": "Next",
+      "source": "video 3:44",
+      "verified": false,
+      "evidence": null
+    },
+    "form.name_radiogroup": {
+      "by": "role",
+      "role": "radiogroup",
+      "source": "video 3:47 page 2 participant names; question title UNKNOWN",
+      "verified": false,
+      "evidence": null
+    },
+    "form.name_option": {
+      "by": "role",
+      "role": "radio",
+      "name": "{name}",
+      "scope": "form.name_radiogroup",
+      "source": "video 3:47",
+      "verified": false,
+      "evidence": null
+    },
+    "form.submit": {
+      "by": "role",
+      "role": "button",
+      "name": "Submit",
+      "source": "video 3:50",
+      "verified": false,
+      "evidence": null
+    },
+    "form.confirmation": {
+      "by": "text",
+      "text": "Your response has been recorded",
+      "exact": false,
+      "source": "Google Forms default confirmation; URL ends /formResponse (video 3:51)",
+      "verified": false,
+      "evidence": null
+    },
+    "monday.row": {
+      "by": "css",
+      "value": "[data-pulse-id='{pulse_id}']",
+      "source": "row for a stable pulse ID; DOM attribute UNKNOWN",
+      "verified": false,
+      "evidence": null
+    },
+    "monday.status_cell": {
+      "by": "role",
+      "role": "gridcell",
+      "name": "URL Status",
+      "scope": "monday.row",
+      "source": "video 3:53 'URL Status' column",
+      "verified": false,
+      "evidence": null
+    },
+    "monday.status_option": {
+      "by": "role",
+      "role": "option",
+      "name": "{status}",
+      "source": "video 3:54 options Done / Working on it / Stuck / Incorrect Password",
+      "verified": false,
+      "evidence": null
+    },
+    "monday.link_cell": {
+      "by": "role",
+      "role": "gridcell",
+      "name": "{column_name}",
+      "scope": "monday.row",
+      "source": "monday board Activity Link column",
+      "verified": false,
+      "evidence": null
+    },
+    "monday.link_input": {
+      "by": "role",
+      "role": "textbox",
+      "scope": "monday.link_cell",
+      "source": "text input inside link cell",
+      "verified": false,
+      "evidence": null
+    }
+  },
+  "template_layers": {
+    "_note": "Accessible names of the template's layers in the Layers list. Live DOM captures (data/cards_mapped.json) prove Adobe uses positional aria-labels ('Image layer, 4 of 10'), NOT semantic names. The strings below keep the offline mock working; live confirmation requires disambiguating by layer index/inspector.",
+    "_empirical_live_mapping": {
+      "source": "data/cards_mapped.json & data/diag_text_layers.json (disposable template copy)",
+      "idx_0": "Group layer, has 0 grouped layers, 1 of 10 (inspector: Icon -> Camera)",
+      "idx_1": "Text layer, 2 of 10 (inspector: Text -> curved GenAI sticker text)",
+      "idx_2": "Image layer, 3 of 10 (inspector: Image -> Yellow circle sticker)",
+      "idx_3": "Image layer, 4 of 10 (inspector: Image + has_regen=true -> Photo frame)",
+      "idx_4": "Image layer, 5 of 10 (inspector: Image -> Quill pen)",
+      "idx_5": "Text layer, 6 of 10 (inspector: Text -> Open Sans 14 / body)",
+      "idx_6": "Text layer, 7 of 10 (inspector: Text -> Open Sans 14 / body)"
+    },
+    "photo": "Photo",
+    "body_text": "Body text",
+    "author_text": "Author",
+    "heading": "Heading",
+    "notepad": "Notepad",
+    "camera": "Camera",
+    "sticker_text": "Sticker text",
+    "yellow_circle": "Yellow circle"
+  },
+  "panel_titles": {
+    "image": "Image",
+    "text": "Text",
+    "icon": "Icon",
+    "shape": "Shape",
+    "page": "Edit page",
+    "_note": "Titles seen in the video: Image 1:31, Text 1:51, Icon 2:27, Edit page 2:15. 'Shape' (notepad, yellow circle) NOT SHOWN."
+  }
+}

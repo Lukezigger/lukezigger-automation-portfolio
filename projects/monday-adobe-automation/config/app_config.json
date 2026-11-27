@@ -1,0 +1,58 @@
+{
+  "machine_id": "OPERATOR-XXXXXXXX",
+  "locked_board_id": "<BOARD_ID>",
+  "locked_board_url": "https://your-org.monday.com/boards/<BOARD_ID>",
+  "locked_board_title": "SET XXX (Week N)",
+  "column_mapping": {
+    "student_name": {
+      "title": "Student Name",
+      "identifier": "col-identifier-name"
+    },
+    "email": {
+      "title": "Email",
+      "identifier": "col-identifier-email"
+    },
+    "password": {
+      "title": "Password",
+      "identifier": "col-identifier-password"
+    },
+    "status": {
+      "title": "URL Status",
+      "identifier": "col-identifier-url_status"
+    },
+    "school_name": {
+      "title": "School Name",
+      "identifier": "col-identifier-school_name"
+    },
+    "owner": {
+      "title": "Person",
+      "identifier": "col-identifier-person"
+    }
+  },
+  "operating_window": {
+    "start_time": "06:01",
+    "end_time": "22:00",
+    "timezone": "Asia/Kolkata"
+  },
+  "pacing": {
+    "min_cycle_sec": 360,
+    "max_cycle_sec": 600,
+    "micro_break_min_frequency": 3,
+    "micro_break_max_frequency": 5,
+    "micro_break_min_duration_sec": 240,
+    "micro_break_max_duration_sec": 540,
+    "meal_break_1_window_start": "12:30",
+    "meal_break_1_window_end": "14:30",
+    "meal_break_1_min_duration_sec": 1500,
+    "meal_break_1_max_duration_sec": 2700,
+    "meal_break_2_window_start": "18:30",
+    "meal_break_2_window_end": "20:30",
+    "meal_break_2_min_duration_sec": 1200,
+    "meal_break_2_max_duration_sec": 2100
+  },
+  "cdp_ports": {
+    "monday_session": 9240,
+    "worker_1": 9241,
+    "worker_2": 9242
+  }
+}

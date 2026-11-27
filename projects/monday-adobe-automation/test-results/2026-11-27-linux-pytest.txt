@@ -1,0 +1,125 @@
+# Public test run — monday-adobe-automation (sanitized portfolio copy)
+# Date: 2026-11-27 · Linux x86_64 Python 3.13.18 · pytest 9.1.1
+# Command: python -m pytest tests -v -rs
+# SKIPPED = private client asset not published (labelled 'PRIVATE CLIENT ASSET ABSENT'); these run on the operator machine.
+
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: <repo>
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 96 items
+
+tests/test_10pm_drain_behavior.py::Test10PMDrainBehavior::test_01_deadline_stops_new_task_claims PASSED [  1%]
+tests/test_10pm_drain_behavior.py::Test10PMDrainBehavior::test_02_inflight_tasks_complete_safely_past_deadline PASSED [  2%]
+tests/test_10pm_drain_behavior.py::Test10PMDrainBehavior::test_03_idle_worker_exits_immediately PASSED [  3%]
+tests/test_10pm_drain_behavior.py::Test10PMDrainBehavior::test_04_uncertain_external_submissions_quarantined_during_drain PASSED [  4%]
+tests/test_10pm_drain_behavior.py::Test10PMDrainBehavior::test_05_safe_restart_resumes_only_eligible_tasks PASSED [  5%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_01_atomic_claim_single_winner PASSED [  6%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_02_sequential_mutual_exclusion PASSED [  7%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_03_fencing_token_uniqueness PASSED [  8%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_04_fencing_token_mismatch_rejection PASSED [  9%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_05_cross_worker_impersonation_blocked PASSED [ 10%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_06_lease_expiration_and_stale_write_rejection PASSED [ 11%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_07_pre_external_crash_safe_recovery PASSED [ 12%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_08_external_write_uncertainty_quarantine PASSED [ 13%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_09_post_publish_crash_quarantine PASSED [ 14%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_10_duplicate_claim_on_completed_task_prevented PASSED [ 15%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_11_duplicate_google_form_idempotency_hash PASSED [ 16%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_12_google_form_group_13_sayed_mazar_payload PASSED [ 17%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_13_monday_board_isolated_readback PASSED [ 18%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_14_worker_heartbeat_lease_extension PASSED [ 19%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_15_missed_heartbeat_detection PASSED [ 20%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_16_network_timeout_during_publish_handling PASSED [ 21%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_17_simultaneous_batch_drain PASSED [ 22%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_18_clean_worker_shutdown_task_release PASSED [ 23%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_19_manual_reconciliation_audit_trail PASSED [ 25%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_20_sqlite_wal_durability_and_rollback PASSED [ 26%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_21_agent_1_live_resource_isolation_guarantee PASSED [ 27%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_21b_frozen_v1_directory_present SKIPPED [ 28%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_22_graceful_drain_in_flight_external_write_completes PASSED [ 29%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_23_graceful_drain_pre_external_safely_released PASSED [ 30%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_24_continuous_background_lease_renewal PASSED [ 31%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_25_lost_lease_blocks_all_external_writes PASSED [ 32%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_26_runner_mutex_guarantees_exclusive_v1_v2_execution PASSED [ 33%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_27_multi_source_reconciliation_zero_completed_in_pending_pool SKIPPED [ 34%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_28_pre_external_auth_failure_does_not_quarantine PASSED [ 35%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_29_pilot_mode_halts_immediately_on_failure PASSED [ 36%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_30_two_consecutive_students_worker_1 PASSED [ 37%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_31_two_consecutive_students_worker_2 PASSED [ 38%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_32_simultaneous_execution_two_workers PASSED [ 39%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_33_fresh_adobe_profile_lifecycle PASSED [ 40%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_34_no_session_or_credential_crossover PASSED [ 41%]
+tests/test_adversarial_coordination_v2.py::TestAdversarialCoordinationV2::test_35_v1_rollback_preservation SKIPPED [ 42%]
+tests/test_agent2_isolated_verification.py::TestAgent2IsolatedVerification::test_01_browser_initialization PASSED [ 43%]
+tests/test_agent2_isolated_verification.py::TestAgent2IsolatedVerification::test_02_browser_profile_isolation PASSED [ 44%]
+tests/test_agent2_isolated_verification.py::TestAgent2IsolatedVerification::test_03_task_discovery_and_selection PASSED [ 45%]
+tests/test_agent2_isolated_verification.py::TestAgent2IsolatedVerification::test_04_correct_student_to_account_mapping PASSED [ 46%]
+tests/test_agent2_isolated_verification.py::TestAgent2IsolatedVerification::test_05_adobe_login_handling PASSED [ 47%]
+tests/test_agent2_isolated_verification.py::TestAgent2IsolatedVerification::test_06_artwork_generation PASSED [ 48%]
+tests/test_agent2_isolated_verification.py::TestAgent2IsolatedVerification::test_07_background_change PASSED [ 50%]
+tests/test_agent2_isolated_verification.py::TestAgent2IsolatedVerification::test_08_text_and_layout_correctness PASSED [ 51%]
+tests/test_agent2_isolated_verification.py::TestAgent2IsolatedVerification::test_09_adobe_publishing_logic PASSED [ 52%]
+tests/test_agent2_isolated_verification.py::TestAgent2IsolatedVerification::test_10_anonymous_link_verification PASSED [ 53%]
+tests/test_agent2_isolated_verification.py::TestAgent2IsolatedVerification::test_11_google_form_group_13_mapping PASSED [ 54%]
+tests/test_agent2_isolated_verification.py::TestAgent2IsolatedVerification::test_12_monday_done_update_logic PASSED [ 55%]
+tests/test_agent2_isolated_verification.py::TestAgent2IsolatedVerification::test_13_duplicate_task_rejection PASSED [ 56%]
+tests/test_agent2_isolated_verification.py::TestAgent2IsolatedVerification::test_14_interrupted_task_recovery PASSED [ 57%]
+tests/test_agent2_isolated_verification.py::TestAgent2IsolatedVerification::test_15_database_transaction_safety PASSED [ 58%]
+tests/test_agent2_isolated_verification.py::TestAgent2IsolatedVerification::test_16_credential_protection PASSED [ 59%]
+tests/test_agent2_isolated_verification.py::TestAgent2IsolatedVerification::test_17_retry_and_timeout_behavior PASSED [ 60%]
+tests/test_agent2_isolated_verification.py::TestAgent2IsolatedVerification::test_18_queue_checkpointing PASSED [ 61%]
+tests/test_agent2_isolated_verification.py::TestAgent2IsolatedVerification::test_19_simulated_parallel_execution PASSED [ 62%]
+tests/test_agent2_isolated_verification.py::TestAgent2IsolatedVerification::test_20_agent_1_resource_isolation SKIPPED [ 63%]
+tests/test_batch382_readiness.py::TestBatch382Readiness::test_01_batch382_inventory_count_and_schema SKIPPED [ 64%]
+tests/test_batch382_readiness.py::TestBatch382Readiness::test_02_zero_overlap_with_previous_batches SKIPPED [ 65%]
+tests/test_batch382_readiness.py::TestBatch382Readiness::test_03_batch382_group_normalization SKIPPED [ 66%]
+tests/test_batch382_readiness.py::TestBatch382Readiness::test_04_batch382_duplicate_prevention_logic PASSED [ 67%]
+tests/test_excel_prompt_rotation_and_design.py::test_1_workbook_structure_and_rotation_boundaries SKIPPED [ 68%]
+tests/test_excel_prompt_rotation_and_design.py::test_2_two_worker_concurrent_allocation_safety SKIPPED [ 69%]
+tests/test_excel_prompt_rotation_and_design.py::test_3_restart_and_retry_idempotency SKIPPED [ 70%]
+tests/test_excel_prompt_rotation_and_design.py::test_4_background_color_variation SKIPPED [ 71%]
+tests/test_excel_prompt_rotation_and_design.py::test_5_three_distinct_designs_rendering_and_opencv_verification SKIPPED [ 72%]
+tests/test_production_restrictions.py::test_production_restriction_flags PASSED [ 73%]
+tests/test_production_restrictions.py::test_fail_closed_assertions PASSED [ 75%]
+tests/test_production_restrictions.py::test_worker_execution_places_task_in_awaiting_delivery PASSED [ 76%]
+tests/test_production_restrictions.py::test_worker_execution_completes_task_in_production_mode PASSED [ 77%]
+tests/test_production_restrictions.py::test_existing_completed_tasks_preserved SKIPPED [ 78%]
+tests/test_proxy_pool_and_leak_protection.py::test_proxy_manager_and_quota PASSED [ 79%]
+tests/test_proxy_pool_and_leak_protection.py::test_worker_ports_and_config PASSED [ 80%]
+tests/test_proxy_pool_and_leak_protection.py::test_leak_protection_scenarios PASSED [ 81%]
+tests/test_scheduler_lifecycle.py::TestSchedulerLifecycleAndMutex::test_01_plist_syntax_and_structure SKIPPED [ 82%]
+tests/test_scheduler_lifecycle.py::TestSchedulerLifecycleAndMutex::test_02_isolated_plist_generation_and_validation SKIPPED [ 83%]
+tests/test_scheduler_lifecycle.py::TestSchedulerLifecycleAndMutex::test_03_runner_mutex_mutual_exclusion PASSED [ 84%]
+tests/test_scheduler_lifecycle.py::TestSchedulerLifecycleAndMutex::test_04_rollback_prevents_simultaneous_execution PASSED [ 85%]
+tests/test_strict_no_duplicate_rule.py::TestStrictNoDuplicateRule::test_10pm_automatic_stop_deadline_stops_dispatch_cleanly PASSED [ 86%]
+tests/test_strict_no_duplicate_rule.py::TestStrictNoDuplicateRule::test_all_eligible_students_completed_stops_cleanly PASSED [ 87%]
+tests/test_strict_no_duplicate_rule.py::TestStrictNoDuplicateRule::test_cross_student_email_link_mismatch_quarantines_safely PASSED [ 88%]
+tests/test_strict_no_duplicate_rule.py::TestStrictNoDuplicateRule::test_cross_worker_deduplication PASSED [ 89%]
+tests/test_strict_no_duplicate_rule.py::TestStrictNoDuplicateRule::test_existing_google_form_submission_never_resubmitted PASSED [ 90%]
+tests/test_strict_no_duplicate_rule.py::TestStrictNoDuplicateRule::test_existing_published_link_reused_no_new_publish PASSED [ 91%]
+tests/test_strict_no_duplicate_rule.py::TestStrictNoDuplicateRule::test_fully_completed_student_completely_skipped PASSED [ 92%]
+tests/test_strict_no_duplicate_rule.py::TestStrictNoDuplicateRule::test_heading_font_preserves_wording_and_artwork_positioning PASSED [ 93%]
+tests/test_strict_no_duplicate_rule.py::TestStrictNoDuplicateRule::test_priority_queue_claims_recovery_tasks_first PASSED [ 94%]
+tests/test_strict_no_duplicate_rule.py::TestStrictNoDuplicateRule::test_publish_timeout_budget_is_120s PASSED [ 95%]
+tests/test_strict_no_duplicate_rule.py::TestStrictNoDuplicateRule::test_stale_task_reclamation_never_resets_external_to_pending PASSED [ 96%]
+tests/test_strict_no_duplicate_rule.py::TestStrictNoDuplicateRule::test_stuck_tasks_excluded_from_claims PASSED [ 97%]
+tests/test_strict_no_duplicate_rule.py::TestStrictNoDuplicateRule::test_uncertain_form_submission_outcome_triggers_quarantine PASSED [ 98%]
+tests/test_strict_no_duplicate_rule.py::TestStrictNoDuplicateRule::test_uncertain_publish_outcome_triggers_quarantine PASSED [100%]
+
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_adversarial_coordination_v2.py:496: PRIVATE CLIENT ASSET ABSENT: frozen V1 install directory
+SKIPPED [1] tests/test_adversarial_coordination_v2.py:519: PRIVATE CLIENT ASSET ABSENT: production DB and workbook used by multi-source reconciliation
+SKIPPED [1] tests/test_adversarial_coordination_v2.py:680: PRIVATE CLIENT ASSET ABSENT: V1 pre-migration backup directory
+SKIPPED [1] tests/test_agent2_isolated_verification.py:300: PRIVATE CLIENT ASSET ABSENT: frozen V1 install directory
+SKIPPED [1] tests/test_batch382_readiness.py:19: PRIVATE CLIENT ASSET ABSENT: student inventory CSV (BATCH382_STUDENT_INVENTORY.csv)
+SKIPPED [1] tests/test_batch382_readiness.py:30: PRIVATE CLIENT ASSET ABSENT: student inventory CSV (BATCH382_STUDENT_INVENTORY.csv)
+SKIPPED [1] tests/test_batch382_readiness.py:68: PRIVATE CLIENT ASSET ABSENT: student inventory CSV (BATCH382_STUDENT_INVENTORY.csv)
+SKIPPED [1] tests/test_excel_prompt_rotation_and_design.py:51: PRIVATE CLIENT ASSET ABSENT: client prompt workbook (Prompt Excel*.xlsx)
+SKIPPED [1] tests/test_excel_prompt_rotation_and_design.py:140: PRIVATE CLIENT ASSET ABSENT: client prompt workbook (Prompt Excel*.xlsx)
+SKIPPED [1] tests/test_excel_prompt_rotation_and_design.py:180: PRIVATE CLIENT ASSET ABSENT: client prompt workbook (Prompt Excel*.xlsx)
+SKIPPED [1] tests/test_excel_prompt_rotation_and_design.py:217: PRIVATE CLIENT ASSET ABSENT: client prompt workbook (Prompt Excel*.xlsx)
+SKIPPED [1] tests/test_excel_prompt_rotation_and_design.py:239: PRIVATE CLIENT ASSET ABSENT: client prompt workbook (Prompt Excel*.xlsx)
+SKIPPED [1] tests/test_production_restrictions.py:169: PRIVATE CLIENT ASSET ABSENT: production SQLite DB (data/v2_coordinator.db)
+SKIPPED [1] tests/test_scheduler_lifecycle.py:32: PRIVATE CLIENT ASSET ABSENT: production launchd plist
+SKIPPED [1] tests/test_scheduler_lifecycle.py:48: PRIVATE CLIENT ASSET ABSENT: macOS plutil tool (macOS-only)
+======================= 81 passed, 15 skipped in 59.86s ========================
